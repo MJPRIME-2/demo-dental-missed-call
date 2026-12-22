@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missed-Call Text-Back — Live Demo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0f172a;--card:#fff;--ink:#0f172a;--mut:#64748b;--brand:#0d9488;--brand2:#14b8a6;--out:#e6f6f4;--in:#0d9488;--warn:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0f172a,#134e4a);color:#fff;min-height:100vh}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 20px;background:#00000040;font-size:13px;flex-wrap:wrap}
+.pill{background:#fbbf24;color:#451a03;padding:3px 10px;border-radius:99px;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:28px 20px 48px;display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:start}
+h1{font-size:34px;line-height:1.15;margin:0 0 12px}
+.lead{color:#cbd5e1;font-size:18px;margin:0 0 22px}
+.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;background:#ffffff12;padding:12px 14px;border-radius:12px}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand2);color:#042f2e;display:grid;place-items:center;font-size:14px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{background:#ffffff12;border-radius:12px;padding:12px 16px;min-width:130px}
+.stat div{font-size:26px;font-weight:700;color:var(--brand2)}.stat span{font-size:13px;color:#cbd5e1}
+.phone{background:#020617;border-radius:36px;padding:12px;box-shadow:0 20px 50px #0008}
+.screen{background:#f8fafc;border-radius:26px;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;height:560px}
+.hd{background:#fff;padding:12px 16px;border-bottom:1px solid #e2e8f0;text-align:center}
+.hd b{display:block}.hd small{color:var(--mut)}
+.chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:9px 13px;border-radius:18px;font-size:15px;animation:in .3s ease both}
+.m.out{background:var(--out);border-bottom-left-radius:5px;align-self:flex-start}
+.m.in{background:var(--in);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.m.sys{background:var(--warn);font-size:12.5px;align-self:stretch;max-width:100%;border-radius:10px;text-align:center}
+.m.alert{background:#ecfdf5;border:1px solid #6ee7b7;font-size:13px;align-self:stretch;max-width:100%;border-radius:10px}
+.typing{align-self:flex-start;background:var(--out);padding:10px 14px;border-radius:18px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#94a3b8;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.opts{padding:10px 12px;border-top:1px solid #e2e8f0;background:#fff;display:flex;gap:8px;flex-wrap:wrap;min-height:58px;align-items:center}
+.opts button,.ctl button{font:inherit;border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}
+.opts button:hover,.ctl button:hover{background:var(--brand);color:#fff}
+.ctl{text-align:center;margin-top:14px}.ctl button{background:#ffffff18;color:#fff;border-color:#ffffff55}
+.foot{max-width:980px;margin:0 auto;padding:0 20px 28px;color:#94a3b8;font-size:12.5px}
+#expired{display:none;position:fixed;inset:0;background:#0f172af2;z-index:9;place-items:center;text-align:center;padding:24px}
+#expired div{max-width:420px}#expired h2{font-size:28px}
+@media(max-width:820px){main{grid-template-columns:1fr}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="bar"><span><b>Demo preview</b> · fake data · no real messages are sent</span>
+<span class="pill" id="exp">Expires Dec 29, 2026</span></div>
+<main>
+<section>
+<h1>Never lose a new-patient call to voicemail again.</h1>
+<p class="lead">When your front desk can't pick up, the patient gets a friendly text within seconds, and you get a booked slot instead of a missed call.</p>
+<ol class="steps">
+<li><b>1</b><div><strong>Patient calls, nobody answers.</strong><br><span style="color:#cbd5e1">Lunch rush, after hours, or the line is busy.</span></div></li>
+<li><b>2</b><div><strong>A text goes out in seconds.</strong><br><span style="color:#cbd5e1">Asks what they need and offers open times.</span></div></li>
+<li><b>3</b><div><strong>Your team gets the booking.</strong><br><span style="color:#cbd5e1">The slot is held and the front desk is alerted.</span></div></li>
+</ol>
+<div class="stats"><div class="stat"><div>&lt; 10s</div><span>time to first text</span></div><div class="stat"><div>24/7</div><span>covers after hours</span></div><div class="stat"><div>0</div><span>extra staff needed</span></div></div>
+</section>
+<section>
+<div class="phone"><div class="screen">
+<div class="hd"><b>Brightside Dental</b><small>Text message</small></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="opts" id="opts"></div>
+</div></div>
+<div class="ctl"><button id="rs">&#8635; Replay</button></div>
+</section>
+</main>
+<div class="foot">Illustrative demo with fictional business and patient data. Not a real service. This page switches itself off on the expiry date.</div>
+<div id="expired"><div><h2>This demo has expired</h2><p>Want a version with your practice's name and wording? Ask the person who sent you this link.</p></div></div>
+<script>
+const EXPIRES=new Date("2026-12-29T23:59:59-05:00");
+(function(){const d=Math.floor((EXPIRES-Date.now())/864e5);
+ if(Date.now()>EXPIRES){document.getElementById('expired').style.display='grid';document.getElementById('exp').textContent='Expired'}
+ else document.getElementById('exp').textContent='Expires Dec 29, 2026 · '+d+' day'+(d==1?'':'s')+' left'})();
+const chat=document.getElementById('chat'),opts=document.getElementById('opts');let run=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function add(cls,t){const e=document.createElement('div');e.className='m '+cls;e.textContent=t;chat.appendChild(e);chat.scrollTop=chat.scrollHeight}
+async function bot(t){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);chat.scrollTop=1e5;await sleep(900);ty.remove();add('out',t)}
+function choose(list){return new Promise(res=>{opts.innerHTML='';list.forEach(l=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{opts.innerHTML='';res(l)};opts.appendChild(b)})})}
+async function play(){const id=++run;chat.innerHTML='';opts.innerHTML='';
+ add('sys','Missed call from (555) 010-0142 · 12:41 PM · front desk on another line');await sleep(1000);if(id!=run)return;
+ await bot("Hi, this is Brightside Dental. Sorry we missed your call! Are you looking to book a cleaning, or is this a dental emergency?");if(id!=run)return;
+ const a=await choose(["Cleaning, mornings","Dental emergency"]);if(id!=run)return;add('in',a);
+ if(a.startsWith("Dental")){await bot("So sorry to hear that. Our on-call team has been alerted and will call you within 10 minutes. If it's severe, please go to the ER.");add('alert','Staff alert: URGENT callback, (555) 010-0142');return end()}
+ await bot("We have Thu 9:00 AM or Fri 8:30 AM. Which works?");if(id!=run)return;
+ const b=await choose(["Thu 9:00 AM","Fri 8:30 AM"]);if(id!=run)return;add('in',b);
+ await bot("You're set for "+b+". We'll text a reminder the day before. See you then!");
+ add('alert','Staff alert: new booking held · '+b+' · (555) 010-0142');end()}
+function end(){opts.innerHTML='<span style="color:#64748b;font-size:13px">End of demo. Tap Replay to try the other path.</span>'}
+document.getElementById('rs').onclick=play;play();
+</script></body></html>
